@@ -14,14 +14,7 @@
 5. Credentials ثم Create credentials ثم OAuth client ID، النوع Web application، و Authorized JavaScript origins: `https://اسمك.github.io`.
 6. انسخ الـClient ID وحطه في `index.html` مكان `YOUR_CLIENT_ID.apps.googleusercontent.com`.
 
-## ٣) التحدي الجماعي (Supabase)
-1. اعمل مشروع على supabase.com (مجاني).
-2. Authentication ثم Providers ثم فعّل **Anonymous sign-ins**.
-3. SQL Editor: الزق محتوى `supabase.sql` وشغّله.
-4. بعدين ضيف أول كتاب بالسطر اللي في آخر الملف (insert into challenges ...).
-5. Project Settings ثم API: انسخ **Project URL** و**anon public key** وحطهم في `index.html` مكان `YOUR_SUPABASE_URL` و`YOUR_SUPABASE_ANON_KEY`.
-
-## ٤) قايمة اختبار على موبايلك (مهمة)
+## ٣) قايمة اختبار على موبايلك (مهمة)
 - [ ] الصفحة بتفتح، والـ١٠ تبويبات شغالة.
 - [ ] الخلفية المتحركة ظاهرة، ولو لأ جرب تفتح في Chrome.
 - [ ] "ستوري اليوم (صورة)" بتفتح قايمة المشاركة وبتبعت الصورة لإنستجرام.
@@ -29,5 +22,4 @@
 - [ ] زرار "اربط Google Drive" بيطلب الإذن، وبعد تعديل صغير بتلاقي الملف اتحفظ (Drive ثم Manage apps).
 - [ ] تنبيهات المتصفح بتظهر في الوقت، وملف التقويم بيتفتح في Google Calendar.
 - [ ] الصفحة بتفتح بدون إنترنت بعد أول زيارة.
-- [ ] التحدي: اسجل صفحة من جهازين مختلفين وتشوف الترتيب في الاتنين.
 - [ ] ثبّت الصفحة على الشاشة الرئيسية، واضغط مطولًا على الأيقونة وجرب الاختصارات.
