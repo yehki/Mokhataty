@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مخططي مصغّر</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="widget.webmanifest">
+<meta name="theme-color" content="#07110d">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07110d;--surface:#0d1914;--surface2:#13241c;--line:#1c3328;--ink:#eaf5ef;--muted:#86a395;--accent:#2fd18b;--accent-ink:#04140d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 'Cairo',Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(420px 360px at 90% -6%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%)}
+#w{max-width:440px;margin:auto;padding:14px}
+.c{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 60%);border:1px solid var(--line);border-radius:24px;padding:16px;margin:0 0 12px}
+h3{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--muted)}
+button{font:inherit;font-weight:600;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;white-space:nowrap}
+button:active{transform:scale(.96)}
+button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+input[type=text]{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:8px 14px;min-width:0;flex:1}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.row{display:flex;gap:8px;align-items:center}
+.top{display:flex;align-items:center;gap:14px}
+.top .t{flex:1;min-width:0}.big{font-size:2rem;font-weight:700;line-height:1.1}.sub{font-size:12px;color:var(--muted)}
+.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pr button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:18px;font-size:12px}
+.pr i{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);display:block}
+.pr button.on i{background:var(--accent-ink);border-color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ln{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}.ln:last-child{border:0}.ln span{flex:1}.ln.d span{text-decoration:line-through;opacity:.5}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+.foot{text-align:center;font-size:13px;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="w"></div>
+<script>
+const KEY='planner-v1',MUST=['الفجر','الظهر','العصر','المغرب','العشاء'],DEF=['قراءة ١٥ دقيقة','رياضة','شرب مية','مذاكرة'];
+const PALS={emerald:{h:158,k:1,as:66,al:50},teal:{h:186,k:1,as:72,al:46},rose:{h:346,k:1,as:72,al:58},gold:{h:40,k:1,as:80,al:52},graphite:{h:220,k:.12,as:6,al:78}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let S={},today=iso(new Date());
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+function theme(){let pal='emerald',th='dark';try{pal=localStorage.getItem('planner-pal')||'emerald';th=localStorage.getItem('planner-theme')||'dark'}catch(e){}
+const p=PALS[pal]||PALS.emerald,H=p.h,k=p.k,r=document.documentElement.style,set=(n,v)=>r.setProperty(n,v);document.documentElement.dataset.theme=th;
+if(th==='dark'){set('--bg','hsl('+H+','+35*k+'%,5%)');set('--surface','hsl('+H+','+30*k+'%,9%)');set('--surface2','hsl('+H+','+26*k+'%,13%)');set('--line','hsl('+H+','+22*k+'%,20%)');set('--ink','hsl('+H+','+20*k+'%,94%)');set('--muted','hsl('+H+','+12*k+'%,62%)');set('--accent','hsl('+H+','+p.as+'%,'+p.al+'%)');set('--accent-ink','hsl('+H+','+40*k+'%,7%)')}
+else{set('--bg','hsl('+H+','+30*k+'%,96%)');set('--surface','#fff');set('--surface2','hsl('+H+','+25*k+'%,93%)');set('--line','hsl('+H+','+20*k+'%,86%)');set('--ink','hsl('+H+','+40*k+'%,10%)');set('--muted','hsl('+H+','+12*k+'%,38%)');set('--accent','hsl('+H+','+p.as+'%,'+Math.max(26,p.al-18)+'%)');set('--accent-ink','#fff')}
+const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}S.habits=S.habits||DEF}
+function save(){S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}draw()}
+function ring(p,txt){const sz=84,sw=8,r=sz/2-sw,c=2*Math.PI*r,e=el('span');e.innerHTML='<svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="'+r+'" fill="none" style="stroke:var(--line)" stroke-width="8"/><circle cx="42" cy="42" r="'+r+'" fill="none" style="stroke:var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+c*(1-p)+'" transform="rotate(-90 42 42)"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink)" font-size="22" font-weight="700">'+txt+'</text></svg>';return e.firstChild}
+function draw(){const W=(S.worship||(S.worship={}))[today]||(S.worship[today]={}),hs=S.habits,tk=(S.tasks||(S.tasks={}))[today]||(S.tasks[today]=[]),wat=S.water||(S.water={}),w=wat[today]||0,gw=S.wgoal||8,gm=S.mgoal||30,m=(S.move||{})[today]||0;
+const pr=MUST.filter(k=>W[k]).length,done=hs.filter(h=>(S.marks||{})[today+'|'+h]).length,td=tk.filter(t=>t.d).length;
+const parts=[pr/5,...(hs.length?[done/hs.length]:[]),...(tk.length?[td/tk.length]:[]),Math.min(1,w/gw),Math.min(1,m/gm)],pct=Math.round(100*parts.reduce((a,b)=>a+b,0)/parts.length);
+const root=document.getElementById('w');
+const top=el('div',{className:'c top'},ring(pct/100,pct+'%'),el('div',{className:'t'},el('div',{className:'sub',textContent:new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}),el('div',{className:'big',textContent:S.uname?'يا '+S.uname:'مخططي'}),el('div',{className:'sub',textContent:'خلصت '+pct+'% من يومك'})));
+const prayers=el('div',{className:'c'},el('h3',{textContent:'الصلوات '+pr+' من 5'}),el('div',{className:'pr'},...MUST.map(k=>el('button',{className:W[k]?'on':'',onclick(){W[k]=!W[k];save()}},el('i'),el('span',{textContent:k})))));
+const water=el('div',{className:'c'},el('h3',{textContent:'المية'}),el('div',{className:'row'},el('button',{textContent:'−',onclick(){wat[today]=Math.max(0,w-1);save()}}),el('div',{style:'flex:1;text-align:center'},el('span',{className:'big',textContent:w}),el('span',{className:'sub',textContent:' من '+gw+' كوباية'})),el('button',{className:'on',textContent:'+',onclick(){wat[today]=w+1;save()}})));
+const habits=el('div',{className:'c'},el('h3',{textContent:'العادات '+done+' من '+hs.length}),el('div',{className:'chips'},...hs.map(h=>{const on=!!(S.marks||{})[today+'|'+h];return el('button',{className:on?'on':'',textContent:h,onclick(){(S.marks||(S.marks={}))[today+'|'+h]=!on;save()}})})));
+const inp=el('input',{type:'text',placeholder:'مهمة جديدة',ariaLabel:'مهمة جديدة'}),add=()=>{if(inp.value.trim()){tk.push({t:inp.value.trim()});save()}};inp.onkeydown=e=>{if(e.key==='Enter')add()};
+const tasks=el('div',{className:'c'},el('h3',{textContent:'مهام النهارده'}),...tk.map(t=>el('div',{className:'ln'+(t.d?' d':'')},el('input',{type:'checkbox',checked:!!t.d,ariaLabel:t.t,onchange(){t.d=this.checked;save()}}),el('span',{textContent:t.t}))),el('div',{className:'row',style:'margin-top:8px'},inp,el('button',{className:'on',textContent:'ضيف',onclick:add})));
+root.replaceChildren(top,prayers,water,habits,tasks,el('div',{className:'foot'},el('a',{href:'./',textContent:'افتح مخططي كامل'})))}
+theme();load();draw();
+addEventListener('storage',e=>{if(e.key===KEY){load();draw()}if(e.key&&e.key.startsWith('planner-')&&e.key!==KEY){theme()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){today=iso(new Date());load();theme();draw()}});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
