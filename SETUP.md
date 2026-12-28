@@ -10,7 +10,7 @@
 1. Google Cloud Console ثم New Project.
 2. APIs & Services ثم Library ثم فعّل **Google Drive API**.
 3. OAuth consent screen: External، واملا اسم التطبيق وبريدك، وحط رابط الموقع ورابط `privacy.html`.
-4. Scopes: ضيف `.../auth/drive.appdata` بس، وبعدها اضغط **Publish app**.
+4. Scopes: ضيف `.../auth/drive.appdata` مع النطاقات الأساسية `openid` و`email` و`profile` (كلها غير حساسة، مفيش مراجعة من جوجل)، وبعدها اضغط **Publish app**.
 5. Credentials ثم Create credentials ثم OAuth client ID، النوع Web application، و Authorized JavaScript origins: `https://اسمك.github.io`.
 6. انسخ الـClient ID وحطه في `index.html` مكان `YOUR_CLIENT_ID.apps.googleusercontent.com`.
 
